@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 $ehc_title = ehc_opt( 'booking', 'bar_title' );
 $ehc_text  = ehc_opt( 'booking', 'bar_text' );

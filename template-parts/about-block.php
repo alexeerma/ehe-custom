@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 /** Image + text block from Teema seaded → EHE kliinik. $args['button'] shows the link to the About page. */
 $ehc_heading = ehc_opt( 'about', 'heading' );

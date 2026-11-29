@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 /**
  * Service card. $args['post'], $args['full'] (true = Teenused page with full text + price rows).

@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php $ehc_search_id = wp_unique_id( 'ehc-search-' ); ?>
 <form role="search" method="get" class="ehc-search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 	<label class="screen-reader-text" for="<?php echo esc_attr( $ehc_search_id ); ?>"><?php echo esc_html( ehc_text( 'search_button' ) ); ?></label>

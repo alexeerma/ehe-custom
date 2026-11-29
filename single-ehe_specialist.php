@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php get_header(); ?>
 <?php while ( have_posts() ) : the_post(); ?>
 	<section class="ehc-section ehc-section--paper">

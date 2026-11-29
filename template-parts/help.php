@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 /**
  * "Millega saame aidata?" topic pills + one popup per topic (Teema seaded → Avaleht → Teemad).

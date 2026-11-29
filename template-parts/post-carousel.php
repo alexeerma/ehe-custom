@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 /** Horizontal, scroll-snapping article row. $args['posts']. Buttons are added only when JS runs. */
 global $post;

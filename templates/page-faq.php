@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 /* Template Name: Oluline info (KKK) */
 get_header();

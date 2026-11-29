@@ -9,8 +9,8 @@
 		document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); toggle.focus(); } });
 	}
 
-	// Front page: the big hero logo shrinks and flies into the header logo slot while scrolling;
-	// the header turns solid (design note: bg + blur, ~200 ms) when the flight ends.
+	// Front page: the header gets its background as soon as the page scrolls (SOLID_AT px), so content never
+	// shows through it. Independently, the big hero logo shrinks and flies (above the header) into its slot.
 	const header = document.querySelector('.ehc-header--overlay');
 	const hero = document.querySelector('.ehc-hero');
 	if (header && hero) {
@@ -21,6 +21,9 @@
 		let target = null; // Header slot box in viewport coordinates (header is fixed).
 		let end = 1; // Scroll distance over which the logo travels.
 		let ticking = false;
+		const SOLID_AT = 60;
+		const FADE = 320;
+		const smooth = (x) => x * x * (3 - 2 * x); // smoothstep
 
 		const measure = () => {
 			if (!still) {
@@ -30,24 +33,28 @@
 				const s = slot.getBoundingClientRect();
 				target = { x: s.left, y: s.top, w: s.width };
 			}
-			// Desktop: per design note, solid header once the hero is scrolled past. Narrow screens have a tall,
-			// stacked hero, so there the flight (and the solid header) end when the logo reaches the header.
-			end = Math.max(1, hero.offsetHeight - header.offsetHeight);
-			if (!still && window.innerWidth <= 960) end = Math.max(1, Math.min(end, start.y - target.y));
+			// The flight lasts as long as the logo would naturally take to scroll up to the header.
+			end = still ? 1 : Math.max(1, Math.min(hero.offsetHeight - header.offsetHeight, start.y - target.y));
 		};
 
 		const render = () => {
 			ticking = false;
 			const y = window.scrollY;
 			const p = Math.min(1, Math.max(0, y / end));
-			header.classList.toggle('is-stuck', p >= 1);
-			if (still) return;
+			header.classList.toggle('is-stuck', y > SOLID_AT);
+			// Header background fades in with the scroll: 0 → 0.9 over the first FADE px (soft, blurred, the photo
+			// still shows through), then → 1 by the end of the hero.
+			const heroEnd = Math.max(FADE + 1, hero.offsetHeight - header.offsetHeight);
+			const a = y <= FADE ? 0.9 * smooth(y / FADE) : 0.9 + 0.1 * Math.min(1, (y - FADE) / (heroEnd - FADE));
+			header.style.setProperty('--ehc-hdr-a', a.toFixed(3));
+			if (still) { header.classList.toggle('is-logo-in', y > SOLID_AT); return; }
 			const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; // easeInOutQuad
 			const scale = 1 + (target.w / start.w - 1) * e;
 			const vx = start.x + (target.x - start.x) * e; // Desired viewport position.
 			const vy = start.y + (target.y - start.y) * e;
 			big.style.transform = `translate(${vx - start.x}px, ${vy - (start.y - y)}px) scale(${scale})`;
 			hero.classList.toggle('is-logo-docked', p >= 1);
+			header.classList.toggle('is-logo-in', p >= 1);
 		};
 
 		const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };

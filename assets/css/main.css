@@ -23,7 +23,7 @@
 	--ehc-line: #e5d9c6;          /* joon */
 	--ehc-card-line: #e4d8d0;     /* kaardi-raam */
 	--ehc-gradient: linear-gradient(90deg, #ede0c9, #bd996b);
-	--ehc-header-bg: #f3eadf; /* sticky (scrolled) header, from the prototype's "Navigatsioon v6 / Keritud" */
+	--ehc-header-bg: var(--ehc-cream); /* home page sticky (scrolled) header: kreem #F7F1E7, client choice */
 	--ehc-header-top: var(--ehc-sand); /* header at the top of a page = that page's first section */
 	--ehc-font-display: "Newsreader", Georgia, serif;
 	--ehc-font-body: "DM Sans", system-ui, sans-serif;
@@ -112,24 +112,32 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .ehc-nav__list .sub-menu { list-style: none; padding-left: 16px; }
 .ehc-nav-toggle { display: none; padding: 10px 18px; border: 1px solid var(--ehc-ink); border-radius: var(--ehc-pill); background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; }
 
-.home .ehc-header--overlay { position: fixed; inset: 0 0 auto; background: transparent; }
+.home .ehc-header--overlay { position: fixed; inset: 0 0 auto; transition: none;
+	/* --ehc-hdr-a (0..1) is set from the scroll position in main.js: the cream fades in over the hero. */
+	background: rgb(247 241 231 / var(--ehc-hdr-a, 0));
+	-webkit-backdrop-filter: blur(calc(var(--ehc-hdr-a, 0) * 16px)); backdrop-filter: blur(calc(var(--ehc-hdr-a, 0) * 16px)); }
 .home .ehc-header--overlay .ehc-logo { opacity: 0; pointer-events: none; }
-.home .ehc-header--overlay.is-stuck { background: var(--ehc-header-bg); }
-.home .ehc-header--overlay.is-stuck .ehc-logo { opacity: 1; pointer-events: auto; }
+/* Without JS the fade can't run: use the solid colour so content never shows through. */
+html:not(.ehc-js) .home .ehc-header--overlay { background: var(--ehc-header-bg); }
+.home .ehc-header--overlay.is-logo-in .ehc-logo { opacity: 1; pointer-events: auto; }
 
 /* Logo flight (main.js): the hero logo travels into the header slot; at the end the real header logo takes over. */
 /* The logo stays inside the hero box for the whole flight, so the hero can keep overflow: hidden. */
-.ehc-hero--fly .ehc-hero__logo img { transform-origin: 0 0; will-change: transform; }
+.ehc-hero--fly .ehc-hero__logo img { position: relative; z-index: 60; transform-origin: 0 0; will-change: transform; } /* above the fixed header (z 50) while flying */
 .ehc-hero--fly.is-logo-docked .ehc-hero__logo img { visibility: hidden; }
-.home .ehc-header--overlay.is-stuck .ehc-logo { transition: none; }
+.home .ehc-header--overlay.is-logo-in .ehc-logo { transition: none; }
 
-/* Hero (front page): photo under the fixed header, fades into cream; floating dandelion stalk. */
-.ehc-hero { position: relative; display: flex; align-items: flex-end; min-height: 930px; padding-block: 186px 90px; overflow: hidden; background: var(--ehc-cream); isolation: isolate; }
-.ehc-hero__bg { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 930px; object-fit: cover; }
-.ehc-hero::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 320px; background: linear-gradient(to bottom, rgb(247 241 231 / 0), var(--ehc-cream)); }
-.ehc-hero__stalk { position: absolute; top: 191px; left: calc(50% - 267px); z-index: 0; width: 386px; mix-blend-mode: screen; pointer-events: none; transform: matrix(-0.9703, 0.2419, 0.2419, 0.9703, 0, 0); }
-.ehc-hero__stalk img { width: 100%; animation: ehc-float 5s ease-in-out infinite; transform-origin: 50% 50%; }
-@keyframes ehc-float { 50% { transform: translateY(-16px) rotate(-3deg); } }
+/* Hero (front page): photo under the fixed header, fades into cream; WebGL dandelion on top (hero-gl.js). */
+.ehc-hero { position: relative; display: flex; align-items: flex-end; min-height: 930px; padding-block: 186px 90px; overflow: hidden; background: var(--ehc-cream); }
+.ehc-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Flower box = crop 600,40 / 1200x900 of the reference photo (see hero-gl.js VIEW), at its reference scale (0.57). */
+.ehc-hero__flower { position: absolute; top: 72px; left: calc(50% - 370px); /* flower head centred horizontally, ~420px from the top */ width: 684px; aspect-ratio: 4 / 3; overflow: hidden; pointer-events: none; }
+.ehc-hero__seed { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
+.ehc-hero__fibers { position: absolute; left: 4.25%; top: 1.222%; width: 100%; height: auto; max-width: none; mix-blend-mode: plus-lighter; } /* additive, as in the reference */
+.ehc-hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: plus-lighter; opacity: 0; transition: opacity 0.8s; }
+.ehc-hero__flower.is-gl .ehc-hero__gl { opacity: 1; }
+.ehc-hero__flower.is-gl .ehc-hero__fibers { opacity: 0; transition: opacity 0.8s; }
+.ehc-hero__fade { position: absolute; inset: auto 0 0; height: 320px; background: linear-gradient(to bottom, rgb(247 241 231 / 0), var(--ehc-cream)); pointer-events: none; }
 .ehc-hero__inner { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
 .ehc-hero__logo { margin: 0; font: italic 300 clamp(72px, 12vw, 160px)/0.9 var(--ehc-font-display); color: var(--ehc-espresso); }
 .ehc-hero__logo { flex: 0 1 599px; min-width: 0; }
@@ -419,8 +427,7 @@ select.cf7-input { appearance: none; padding-right: 40px; background: var(--ehc-
 	.ehc-header:has(.ehc-nav.is-open) { background: var(--ehc-header-bg); }
 	.ehc-hero { min-height: 0; padding-top: 160px; }
 	.ehc-hero__inner { flex-direction: column; align-items: flex-start; }
-	.ehc-hero__stalk { left: auto; right: -60px; width: 260px; }
-	.ehc-split, .ehc-profile { grid-template-columns: 1fr; }
+		.ehc-split, .ehc-profile { grid-template-columns: 1fr; }
 	.ehc-columns, .ehc-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.ehc-carousel__track { grid-auto-columns: 70%; }
 	.ehc-footer__top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 64px; }

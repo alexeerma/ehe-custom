@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php get_header(); ?>
 <?php while ( have_posts() ) : the_post(); $ehc_cat = ehc_primary_category(); ?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'ehc-section ehc-section--paper ehc-article' ); ?>>

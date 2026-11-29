@@ -24,6 +24,11 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'ehc-main', EHC_URI . '/assets/css/main.css', array(), EHC_VERSION );
 	wp_enqueue_script( 'ehc-main', EHC_URI . '/assets/js/main.js', array(), EHC_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
+	// Hero dandelion animation: front page with the default hero photo only.
+	if ( is_front_page() && function_exists( 'ehc_opt' ) && ! ehc_opt( 'home', 'hero_bg' ) ) {
+		wp_enqueue_script( 'ehc-hero-gl', EHC_URI . '/assets/js/hero-gl.js', array(), EHC_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}

@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 /** Specialist card. Expects $args['post']. */
 $ehc_p = $args['post'];

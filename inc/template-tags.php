@@ -89,6 +89,7 @@ function ehc_reading_minutes( $post_id = 0 ) {
 function ehc_byline( $long = false, $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	$spec    = ehc_meta( 'specialist', $post_id );
+	$spec    = ( $spec && 'publish' === get_post_status( $spec ) ) ? $spec : 0; // never show drafts/private specialists
 	$parts   = array( $spec ? get_the_title( $spec ) : get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) ) );
 	if ( $long && $spec && ehc_meta( 'role', $spec ) ) {
 		$parts[] = ehc_meta( 'role', $spec );

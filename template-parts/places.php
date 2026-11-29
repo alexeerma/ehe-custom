@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 /** Location cards from Teema seaded → Kontakt. $args['boxed'] adds the card frame (contact page). */
 $ehc_places = ehc_opt( 'contact', 'places' );

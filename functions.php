@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Keep in sync with style.css "Version". Used for asset cache busting.
-define( 'EHC_VERSION', '1.3.4' );
+define( 'EHC_VERSION', '1.4.5' );
 define( 'EHC_DIR', get_template_directory() );
 define( 'EHC_URI', get_template_directory_uri() );
 

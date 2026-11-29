@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php get_header(); ?>
 <?php while ( have_posts() ) : the_post(); $ehc_rows = ehc_meta( 'rows' ); ?>
 	<?php ehc_page_hero(); ?>

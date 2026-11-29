@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 get_header();
 
@@ -13,9 +14,15 @@ $ehc_posts    = get_posts( array( 'numberposts' => 9, 'no_found_rows' => true ) 
 	<?php if ( $ehc_bg ) : ?>
 		<?php echo wp_get_attachment_image( $ehc_bg, 'full', false, array( 'class' => 'ehc-hero__bg', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '100vw' ) ); ?>
 	<?php else : ?>
-		<img class="ehc-hero__bg" src="<?php echo esc_url( EHC_URI . '/assets/img/hero-bg.jpg' ); ?>" width="1024" height="1280" alt="" fetchpriority="high">
-		<div class="ehc-hero__stalk" aria-hidden="true"><img src="<?php echo esc_url( EHC_URI . '/assets/img/stalk.jpg' ); ?>" width="800" height="1200" alt="" decoding="async"></div>
+		<img class="ehc-hero__bg" src="<?php echo esc_url( EHC_URI . '/assets/img/hero-bg.jpg?ver=' . EHC_VERSION ); ?>" width="1024" height="1280" alt="" fetchpriority="high">
+		<?php // Dandelion: static seed (multiply) + fibres (screen); fibres animated by assets/js/hero-gl.js on desktop. ?>
+		<div class="ehc-hero__flower" aria-hidden="true">
+			<img class="ehc-hero__seed" src="<?php echo esc_url( EHC_URI . '/assets/img/flower-seed.jpg?ver=' . EHC_VERSION ); ?>" width="1200" height="900" alt="">
+			<img class="ehc-hero__fibers" src="<?php echo esc_url( EHC_URI . '/assets/img/flower-fibers.jpg?ver=' . EHC_VERSION ); ?>" width="1200" height="1200" alt="">
+			<canvas class="ehc-hero__gl"></canvas>
+		</div>
 	<?php endif; ?>
+	<span class="ehc-hero__fade" aria-hidden="true"></span>
 	<div class="ehc-container ehc-hero__inner">
 		<h1 class="ehc-hero__logo">
 			<?php if ( $ehc_logo ) : ?>

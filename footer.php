@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 </main>
 <?php get_template_part( 'template-parts/booking-bar' ); ?>
 <footer class="ehc-footer">

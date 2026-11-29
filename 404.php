@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php get_header(); ?>
 <section class="ehc-page-hero">
 	<div class="ehc-container">

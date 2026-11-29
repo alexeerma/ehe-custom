@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php $ehc_cat = ehc_primary_category(); ?>
 <article <?php post_class( 'ehc-post-card' ); ?>>
 	<a class="ehc-post-card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">

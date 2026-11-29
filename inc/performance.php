@@ -55,10 +55,24 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 
 	// Block styles only where block content exists.
-	$id = is_singular() ? get_queried_object_id() : 0;
-	if ( ! $id || ! has_blocks( $id ) ) {
+	if ( ! ehc_view_has_blocks() ) {
 		foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles' ) as $handle ) {
 			wp_dequeue_style( $handle );
 		}
 	}
 }, 100 );
+
+/** Whether the current view renders block content (singular post/page whose content has blocks). */
+function ehc_view_has_blocks() {
+	$id = is_singular() ? get_queried_object_id() : 0;
+	return $id && has_blocks( $id );
+}
+
+// With separate block assets, core also enqueues global styles in the footer (wp_footer, priority 1),
+// after the dequeue above has run. Unhook both entry points on views without blocks (~9 KB inline CSS).
+add_action( 'template_redirect', function () {
+	if ( ! ehc_view_has_blocks() ) {
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+		remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+	}
+} );
