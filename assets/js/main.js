@@ -22,7 +22,7 @@
 		let end = 1; // Scroll distance over which the logo travels.
 		let ticking = false;
 		const SOLID_AT = 60;
-		const FADE = 320;
+		const FADE = 640; // px of scroll over which the header cream fades in (longer = softer)
 		const smooth = (x) => x * x * (3 - 2 * x); // smoothstep
 
 		const measure = () => {
